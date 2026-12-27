@@ -1,0 +1,17 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+AuditReal exit 0
+def RealPeaks.B : ℝ → ℕ :=
+fun p => ⌈p * (p - 1) / (4 * (1 - 3 * p / (2 ^ p - 1)))⌉₊
+def RealPeaks.StrictMax : ℝ → ℕ → ℕ → Prop :=
+fun p m k => k ≤ m ∧ ∀ j ≤ m, j ≠ k → RealPeaks.value p m j < RealPeaks.value p m k
+RealPeaks.value_formula (p : ℝ) (m r : ℕ) :
+  RealPeaks.value p m r =
+    (∑ i ∈ Finset.range (r + 1), ↑(m.choose i) ^ p) / ∑ i ∈ Finset.range (r + 1), ↑(r.choose i) ^ p
+RealPeaks.real_threshold (p : ℝ) (hp : 4 ≤ p) (m : ℕ) (hm : 2 ≤ m) (big : RealPeaks.B p ≤ (m + 1) / 3 + 1) :
+  have L := (m + 1) / 3;
+  (∀ i < L, RealPeaks.value p m i < RealPeaks.value p m (i + 1)) ∧
+    (∀ (i : ℕ), L ≤ i → i < m → RealPeaks.value p m (i + 1) < RealPeaks.value p m i) ∧
+      RealPeaks.StrictMax p m L ∧ ∃! k, RealPeaks.StrictMax p m k
+'RealPeaks.value_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealPeaks.boundary_falls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealPeaks.real_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]

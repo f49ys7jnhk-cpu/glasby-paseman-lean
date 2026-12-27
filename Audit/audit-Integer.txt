@@ -1,0 +1,55 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+AuditInteger exit 0
+def partialSum : ℕ → ℕ → ℕ → ℕ :=
+fun p m r => ∑ i ∈ Finset.range (r + 1), m.choose i ^ p
+def F : ℕ → ℕ → ℕ → ℚ :=
+fun p m r => ↑(partialSum p m r) / ↑(partialSum p r r)
+def center : ℕ → ℕ :=
+fun m => (m + 1) / 3
+def K : ℕ → ℕ :=
+fun p => counts[p]?.getD 0
+def counts : List ℕ :=
+have x :=
+  have x :=
+    have x :=
+      have x := [63, 64, 65, 66, 66, 67, 68];
+      58 :: 59 :: 60 :: 61 :: 62 :: 62 :: x;
+    have x := 53 :: 54 :: 54 :: 55 :: 56 :: 57 :: 58 :: x;
+    48 :: 49 :: 50 :: 50 :: 51 :: 52 :: x;
+  have x :=
+    have x := 43 :: 43 :: 44 :: 45 :: 46 :: 47 :: 47 :: x;
+    38 :: 39 :: 40 :: 40 :: 41 :: 42 :: x;
+  have x := 34 :: 34 :: 35 :: 36 :: 37 :: 37 :: x;
+  29 :: 30 :: 31 :: 31 :: 32 :: 33 :: x;
+have x :=
+  have x :=
+    have x := 24 :: 25 :: 25 :: 26 :: 27 :: 28 :: 28 :: x;
+    20 :: 20 :: 21 :: 22 :: 23 :: 23 :: x;
+  have x := 16 :: 16 :: 17 :: 18 :: 18 :: 19 :: x;
+  12 :: 12 :: 13 :: 14 :: 14 :: 15 :: x;
+have x :=
+  have x := 7 :: 8 :: 8 :: 9 :: 10 :: 10 :: 11 :: x;
+  4 :: 4 :: 5 :: 5 :: 6 :: 7 :: x;
+have x := 1 :: 1 :: 2 :: 2 :: 3 :: 3 :: x;
+0 :: 0 :: 0 :: 0 :: 0 :: 0 :: x
+def exceptionRow : ℕ → ℕ → Prop :=
+fun p m => m % 6 = 1 ∧ 1 ≤ m / 6 ∧ m / 6 ≤ K p
+def location : ℕ → ℕ → ℕ :=
+fun p m => if exceptionRow p m then center m + 1 else center m
+def StrictMaximum : ℕ → ℕ → ℕ → Prop :=
+fun p m k => k ≤ m ∧ ∀ i ≤ m, i ≠ k → F p m i < F p m k
+exception_iff (p m : ℕ) : exceptionRow p m ↔ ∃ j, 1 ≤ j ∧ j ≤ K p ∧ m = 6 * j + 1
+glasby_paseman (p m : ℕ) (hp : 4 ≤ p) (hu : p ≤ 100) (hm : 2 ≤ m) :
+  have k := location p m;
+  (∀ i < k, F p m i < F p m (i + 1)) ∧
+    (∀ (i : ℕ), k ≤ i → i < m → F p m (i + 1) < F p m i) ∧ StrictMaximum p m k ∧ ∃! j, StrictMaximum p m j
+'exception_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'glasby_paseman' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ cert25._native.native_decide.ax_1_1,
+ cert4._native.native_decide.ax_1_1,
+ cert45._native.native_decide.ax_1_1,
+ cert65._native.native_decide.ax_1_1,
+ cert85._native.native_decide.ax_1_1,
+ tableLabels._native.native_decide.ax_1_1]
